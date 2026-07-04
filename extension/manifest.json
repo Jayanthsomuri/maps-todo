@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Maps Todo Reminder",
+  "version": "0.1.0",
+  "description": "Shows saved todo lists on Google Maps when destination or proximity matches.",
+  "permissions": [
+    "alarms",
+    "geolocation",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:4000/*",
+    "https://www.google.com/maps/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/maps/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "action": {
+    "default_title": "Maps Todo Reminder",
+    "default_popup": "popup.html"
+  }
+}
+
